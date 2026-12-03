@@ -1,0 +1,100 @@
+{
+  "info": {
+    "_postman_id": "3aa3013b-be3f-4f13-91b9-029f6f634133",
+    "name": "pre-req script & Test script 07",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58984870",
+    "_collection_link": "https://go.postman.co/collection/58984870-3aa3013b-be3f-4f13-91b9-029f6f634133?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetReq with scripts",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "console.log(\"this is pre reequest script\", pm.info.requestName);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "console.log(\"the request recived successfully\", pm.info.requestName);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://reqres.in/api/users/2",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TestCase",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "tests[\"Chech for GetRequest Response Code\"] = responseCode.code==200;\r\ntests[\"String match in full body\"] = responseBody.has(\"first_name\");\r\nvar jsonRes = JSON.parse(responseBody);\r\ntests[\"Check for id of lindsay in body\"] = jsonRes.data[1].id==8;\r\ntests[\"Check and validate michael last name\"] = jsonRes.data[0].last_name==[\"Lawson\"];\r\npm.environment.set(\"var1\", \"testVar\");\r\nconsole.log(pm.environment.get(\"url1\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://reqres.in/api/users?page=2",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "console.log(\"This is a collection level Pre Request Script for:\", pm.info.requestName);"
+        ]
+      }
+    }
+  ]
+}
