@@ -1,0 +1,22 @@
+{
+  "user": [
+    {
+      "id": "1",
+      "name": "Alice",
+      "role": "Admin"
+    },
+    {
+      "id": "2",
+      "name": "Bob",
+      "role": "Tester"
+    },
+    {
+      "name": "chhaya",
+      "job": "housewife",
+      "post": "She Is rahuls mother",
+      "No": "7",
+      "id": "sXnVuu1aK1Y"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
