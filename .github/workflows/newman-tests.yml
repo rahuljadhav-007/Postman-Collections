@@ -20,10 +20,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install Newman
-        run: npm install -g newman
-
       - name: Run Postman Collection
-      run: newman run Allrequests01.postman_collection.json -g RJWorkspace.postman_globals.json
+        run: newman run "Allrequests01.postman_collection.json" -g "RJWorkspace.postman_globals.json"
         # If using an environment file, use this line instead:
         # run: newman run newman-tests.yml -e my-environment.json
