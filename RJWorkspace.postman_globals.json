@@ -1,0 +1,21 @@
+{
+	"id": "f71dad37-e3e2-41b5-8c99-e9058579d92a",
+	"values": [
+		{
+			"key": "globalurl",
+			"value": "https://reqres.in",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "orderID",
+			"value": "4757919c-758b-47ed-b31a-da05571c0816",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"name": "Rahul Jadhav's Workspace Globals",
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2026-11-30T16:08:34.368Z",
+	"_postman_exported_using": "Postman/12.39.1"
+}
